@@ -1,0 +1,760 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: black;
+  color: #cdcdcd;
+}
+
+section {
+  width: 100%;
+  padding: 1.25rem;
+}
+
+p {
+  font-size: 1.5rem;
+  line-height: 1.5rem;
+  margin-bottom: 1rem;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+h2 { 
+
+  font-size: 2rem; 
+  margin-bottom: 1rem; 
+  text-align: center; 
+  font-family: Verdana, Geneva, Tahoma, sans-serif; 
+  font-style: italic; color: rgb(145, 29, 29); 
+
+}
+
+h4 {
+  font-size: 2rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-style: italic;
+  color: rgb(187, 185, 44);
+}
+
+.banner-responsive {
+  display: block;
+  width: calc(100vw - 4px - 2rem); 
+  height: calc((100vw - 4px - 2rem) * 165 / 576);
+  background: url("./imagenes/the_punisher_banner_chica.jpg") no-repeat center;
+  background-size: cover;
+  max-width: 576px;
+  max-height: 165px;
+  margin: auto;
+}
+
+header {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  overflow: hidden;
+}
+
+#banner2 .logo {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: auto;
+  z-index: 2;
+}
+
+
+#banner2 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: black;
+}
+
+#banner2 video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#banner2 .overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, black 75%);
+  z-index: 1;
+}
+
+#banner2 h2 {
+  position: absolute;
+  bottom: 10%;
+  width: 100%;
+  text-align: center;
+  font-size: 2.5rem;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-style: italic;
+  color: rgb(145, 29, 29);
+  z-index: 2;
+}
+
+#notaprincipal p{
+
+text-align: justify;  
+
+}
+
+#notaprincipal article {
+  display: flex;
+  flex-direction: column;  
+  padding: 0 20px 20px 20px;
+}
+
+#notaprincipal img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#notaprincipal #cambiar {
+  display: none;
+}
+
+#notaprincipal .extra {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.6s ease;
+}
+
+#notaprincipal #cambiar:checked ~ .extra {
+  max-height: 2000px;
+}
+
+.boton {
+  display: inline-block;
+  cursor: pointer;
+  color: rgb(255, 0, 0);
+  font-weight: bold;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 1rem;
+}
+
+.boton:hover{
+
+color: rgb(38, 0, 255);
+
+}
+
+#notaprincipal #cambiar ~ .boton::after {
+  content: "Mostrar más";
+}
+
+#notaprincipal #cambiar:checked ~ .boton::after {
+  content: "Mostrar menos";
+}
+
+
+#apariciones h2{
+
+margin: 2rem 0 1rem 0;
+
+}
+
+#apariciones article{
+
+display: flex;
+align-items: center;
+width: 100%;
+
+}
+
+#apariciones p{
+
+text-align: center;
+
+}
+
+#apariciones img {
+  width: 100%;    
+  height: auto;   
+  display: block;
+}
+
+.tarjeta {
+  width: 320px;
+  height: auto;
+  perspective: 1000px;
+  display: inline-block;
+  max-width: calc(320px-1.25rem*2);
+}
+
+.tarjeta-contenido {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.tarjeta:hover .tarjeta-contenido {
+  transform: rotateY(180deg);
+}
+
+.tarjeta-frente, .tarjeta-dorso {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border: 2px solid white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tarjeta-frente {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.tarjeta-dorso {
+  transform: rotateY(180deg);
+  background: #222;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+
+#apariciones > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.tarjeta {
+  height: 18rem;
+}
+
+.grid-apariciones {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.bloque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.titulos {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.tarjeta {
+  margin: 0 auto;
+}
+
+.titulos {
+  font-size: 1.5rem;
+  text-align: center;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  margin: 3rem 0 1rem 0;
+}
+
+.reseña h5{
+
+display: flex;
+justify-content: center;
+margin: 1rem 0 1rem 0;
+font-size: 1rem;
+font-family: Verdana, Geneva, Tahoma, sans-serif;
+
+}
+
+
+.slides {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 15px;
+  scroll-behavior: smooth;
+}
+
+.slides::-webkit-scrollbar {
+  display: none;
+}
+
+
+.reseña {
+  flex: 0 0 85%;
+  max-width: 600px;
+  background: #222;
+  color: cdcdcd;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 0 auto;
+  scroll-snap-align: center;
+  text-align: center;
+}
+
+.reseña p {
+  font-size: 1rem;
+  line-height: 1.4rem;
+  text-align: justify;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.reseña img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  object-fit: cover;
+}
+
+.indicadores {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+  gap: 5px;
+}
+
+
+
+.indicadores span.active {
+  background: white;
+}
+
+.controles-reseñas {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.flecha {
+  font-size: 1.2rem;
+  color: white;
+  text-decoration: none;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.flecha:hover {
+  background: rgba(128,128,128,0.3);
+  color: gray;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+
+footer {
+display: flex;
+justify-content: space-between;
+padding: 20px;
+align-items: center;
+margin: auto;
+background-color: rgb(78, 78, 78);
+color:  rgb(255, 255, 255);
+margin: 1rem 0 0 0;
+} 
+
+#logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#logo img {
+  width: 2rem;
+  height: auto;
+}
+
+footer p{
+
+display: block;
+block-size: 15px;
+text-align: justify;
+justify-content: start;
+font-size: 1rem;
+
+}
+
+footer ul{
+
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    list-style-type: none;
+    padding-left: 25px;
+    font-size: 1.5rem;
+    color: rgb(255, 255, 255);
+    
+}
+
+ion-icon{
+
+color: white;
+
+}
+
+ion-icon:hover{
+
+color: red;
+
+}
+
+#productora{
+
+display: flex;
+flex-direction: column;
+
+}
+
+.subfooter {
+  background-color: #111;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.subfooter img {
+  width: 40px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.subfooter img:hover {
+  transform: scale(1.1);
+}
+
+
+@media (min-width: 320px) and (max-width: 576px) {
+
+#productora{
+
+display: none;
+
+}
+
+#apariciones h2{
+
+margin: 3rem 0 2rem 0;
+
+}
+
+#apariciones h3{
+
+margin: 2rem 0 1.5rem 0;
+
+}
+
+}
+
+@media (min-width: 577px) and (max-width: 899px) {
+
+  #notaprincipal article {
+    flex-direction: column; 
+  }
+
+  .banner-responsive {
+    width: calc(100vw - 4px - 2rem);
+    height: calc((100vw - 4px - 2rem) * 258 / 899);
+    background: url("./imagenes/the_punisher_banner_mediano.jpg") no-repeat center;
+    background-size: cover;
+    max-width: 899px;  
+    max-height: 258px;
+  }
+
+  #apariciones > div {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 40px;
+    align-items: start;
+  }
+
+  #apariciones h3.titulos {
+    grid-column: span 1;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  #apariciones h3.titulos,#apariciones article.tarjeta {
+    display: block;
+
+
+}
+
+.tarjeta {
+  width: 100%;
+  height: 18rem;
+  perspective: 1000px;
+}
+
+.tarjeta-dorso p{
+
+font-size: 1.4rem;
+
+}
+
+footer p{
+
+font-size: 1.5rem;
+padding: 10px;
+
+}
+
+#productora{
+
+display: none;
+
+}
+
+}
+
+
+@media (min-width: 900px) {
+  
+#notaprincipal{
+  margin: 0 0 0 0;
+  padding: 50px 100px 0 100px;
+
+}
+
+.banner-responsive {
+  display: block;
+  width: calc(100vw - 4px - 2rem); 
+  height: calc((100vw - 4px - 2rem) * 165 / 576);
+  background: url("./imagenes/the_punisher_banner_chica.jpg") no-repeat center;
+  background-size: cover;
+  max-width: 576px;
+  max-height: 165px;
+  margin: auto;
+}
+
+header {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  overflow: hidden;
+}
+
+#banner2 .logo {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30%;
+  height: auto;
+  z-index: 2;
+}
+
+
+#banner2 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#banner2 video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+#banner2 .overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, black 90%);
+  z-index: 1;
+}
+
+#banner2 h2 {
+  position: absolute;
+  bottom: 10%;
+  width: 100%;
+  text-align: center;
+  font-size: 2.5rem;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-style: italic;
+  color: rgb(145, 29, 29);
+  z-index: 2;
+}
+
+
+  .slides::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .slides::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.18);
+    border-radius: 8px;
+  }
+
+  .reseña {
+    max-width: 320px;
+    background: #222;
+    border-radius: 15px;
+    padding: 20px;
+    scroll-snap-align: center;
+    text-align: center;
+  }
+
+
+  .slides::-webkit-scrollbar {
+    display: block;
+  }
+
+#notaprincipal .boton {
+  display: inline-block;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: auto;
+  padding: 0.15rem 0.45rem;
+  cursor: pointer;
+  color: rgb(255, 0, 0);
+  font-weight: bold;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 1rem;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+}
+
+#notaprincipal .boton::after {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+#notaprincipal .boton:hover {
+  color: rgb(38, 0, 255);
+}
+
+
+
+.grid-apariciones,
+.contenedor-apariciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(320px, 500px));
+  gap: 25px;
+  justify-content: center;
+}
+
+.tarjeta {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+
+.tarjeta-frente img {
+  width: 80%;
+  object-fit: cover;
+  display: block;
+}
+
+.tarjeta-dorso {
+  background: #222;
+  padding: 16px;
+  margin-top: 8px;
+  color: white;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+
+  .bloque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .bloque .titulos {
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+
+
+  .tarjeta-contenido {
+    position: static !important;
+    transform: none !important;
+    transition: none !important;
+    display: block;
+  }
+
+  .tarjeta-frente,
+  .tarjeta-dorso {
+    position: static !important;
+    width: 100%;
+    height: auto;
+    backface-visibility: visible;
+    transform: none !important;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid white;
+    box-sizing: border-box;
+  }
+
+ 
+
+  .tarjeta:hover .tarjeta-contenido {
+    transform: none !important;
+  }
+
+  .slides {
+    overflow-x: auto;
+  }
+
+  #apariciones > div {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+
+  #apariciones h2{
+
+margin: 0rem 0 1rem 0;
+
+}
+
+.subfooter{
+
+display: none;
+
+}
+
+}
